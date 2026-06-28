@@ -92,12 +92,6 @@ python -m t2agent.evaluation.runner \
   --dataset_name MMFakeBench_val
 ```
 
-## Notes
-
-- `run.py` loads `.env` and then `.env.local`.
-- If you see `AuthenticationError`, check `OPENAI_API_KEY` in `.env.local`.
-- If you see missing-module errors, activate the virtual environment first.
-
 ## Acknowledgment
 
 This project references ideas and implementation details from [LanguageAgentTreeSearch](https://github.com/lapisrocks/LanguageAgentTreeSearch). We sincerely thank the authors for open-sourcing their excellent work.
