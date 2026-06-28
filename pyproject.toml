@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "t2agent"
+version = "0.1.0"
+description = "LATS-MCTS multimodal fake-news detection agent (MMFakeBench pipeline)"
+readme = "readme.md"
+requires-python = ">=3.10,<3.13"
+
+# Core runtime dependencies. Some pins are intentionally older:
+# openai 0.27 uses the legacy ChatCompletion API the code is written against,
+# and gym 0.26 is deprecated upstream but still used by the environment wrapper.
+dependencies = [
+    # Networking / I/O
+    "aiohttp==3.8.4",
+    "aiosignal==1.3.1",
+    "async-timeout==4.0.2",
+    "attrs==23.1.0",
+    "backoff==2.2.1",
+    "certifi==2023.5.7",
+    "charset-normalizer==3.1.0",
+    "frozenlist==1.3.3",
+    "idna==3.4",
+    "multidict==6.0.4",
+    "requests>=2.32.2",
+    "urllib3==2.0.2",
+    "yarl==1.9.2",
+
+    # Numerical
+    "mpmath==1.3.0",
+    "numpy==1.24.3",
+    "pandas==2.0.3",
+    "sympy==1.12",
+    "tqdm==4.67.1",
+
+    # LLM client; legacy 0.x SDK uses openai.ChatCompletion.create.
+    "openai==0.27.7",
+
+    # Web scraping / search
+    "beautifulsoup4==4.13.3",
+    "playwright==1.52.0",
+    "google-api-core==2.24.2",
+    "google-api-python-client==2.169.0",
+    "google-auth==2.40.1",
+    "google-auth-httplib2==0.2.0",
+    "googleapis-common-protos==1.70.0",
+
+    # RL env wrapper; see architecture notes for possible gymnasium migration.
+    "gym==0.26.2",
+
+    # HuggingFace / dataset access
+    "huggingface-hub==0.30.2",
+    "transformers==4.51.1",
+    "datasets==3.6.0",
+    "pyarrow==20.0.0",
+]
+
+[tool.setuptools.packages.find]
+# Only pick up the `t2agent` package tree. Don't ship the root-level shim
+# files (run.py, lats.py shim, etc.) or generated output directories.
+include = ["t2agent*"]
+exclude = ["tests*", "experiments*", "archive*", "docs*", "scripts*"]

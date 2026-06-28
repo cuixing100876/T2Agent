@@ -1,0 +1,27 @@
+# Local environment overrides
+.env.local
+.env.*
+!.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Build/package outputs
+*.egg-info/
+build/
+dist/
+
+# Notebook/cache noise
+.ipynb_checkpoints/
+
+# Local IDE files
+.idea/
+.vscode/
+
+# Experiment outputs
+answers_*/
+logs_*/
+outputs/
