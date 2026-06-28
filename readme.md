@@ -97,3 +97,25 @@ python -m t2agent.evaluation.runner \
 - `run.py` loads `.env` and then `.env.local`.
 - If you see `AuthenticationError`, check `OPENAI_API_KEY` in `.env.local`.
 - If you see missing-module errors, activate the virtual environment first.
+
+## Acknowledgment
+
+This project references ideas and implementation details from [LanguageAgentTreeSearch](https://github.com/lapisrocks/LanguageAgentTreeSearch). We sincerely thank the authors for open-sourcing their excellent work.
+
+## Citation
+
+If you find this project useful, please cite our paper:
+
+```bibtex
+@inproceedings{cui2026t2agent,
+  author = {Cui, X. and Zou, Y. and Li, Z. and Li, P. and Xu, X. and Liu, X. and Huang, H.},
+  title = {T2Agent: A Tool-augmented Multimodal Misinformation Detection Agent with Monte Carlo Tree Search},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {40},
+  number = {1},
+  pages = {175--183},
+  year = {2026},
+  doi = {10.1609/aaai.v40i1.36977},
+  url = {https://doi.org/10.1609/aaai.v40i1.36977}
+}
+```
